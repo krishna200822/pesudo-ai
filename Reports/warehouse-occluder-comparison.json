@@ -1,0 +1,37 @@
+{
+  "source_run_id": "05de8de9-44cf-477a-a391-8d14dc9d5210",
+  "variant_run_id": "926c370f-db62-41b3-8de3-ac45393761b9",
+  "source_dataset_id": "a691cda1-0b41-4df9-9538-4f5969014ac1",
+  "variant_dataset_id": "93c426a8-e0ab-48f0-98f4-395073b406db",
+  "model": {
+    "id": "smolvlm-256m",
+    "revision": "b9e4379657e1450d04d02eec8e345667265b0a00/Q8_0/llama.cpp-b12870",
+    "provider": "Local OpenAI-compatible",
+    "status": "verified",
+    "verification": {
+      "checked_at": "2026-11-30T23:43:56.095902+00:00",
+      "latency_ms": 2965.925700000298
+    }
+  },
+  "intervention": {
+    "type": "occluder",
+    "label": "Rack occlusion",
+    "lab": "adversarial",
+    "severity": 2,
+    "version": "warehouse-variants-1",
+    "source_run_id": "05de8de9-44cf-477a-a391-8d14dc9d5210",
+    "targeted_scenes": 6
+  },
+  "baseline_eligible": 27,
+  "variant_eligible": 17,
+  "paired_questions": 17,
+  "paired_scored": 13,
+  "invalidated_baseline_questions": 10,
+  "paired_unscored": 4,
+  "baseline_correct": 3,
+  "variant_correct": 3,
+  "baseline_accuracy": 0.23076923076923078,
+  "variant_accuracy": 0.23076923076923078,
+  "degradation": 0,
+  "paired_provider_failures": 0
+}

@@ -1,0 +1,25 @@
+services:
+  app:
+    build: .
+    environment:
+      PESDUO_PUBLIC_HOST: ${PESDUO_PUBLIC_HOST:?Set the public demo hostname}
+      PESDUO_DEMO_PASSWORD: ${PESDUO_DEMO_PASSWORD:?Set a private demo password}
+      PESDUO_REMOTE_MAX_REQUESTS: ${PESDUO_REMOTE_MAX_REQUESTS:-0}
+      FORWARDED_ALLOW_IPS: "*"
+    expose:
+      - "8010"
+    volumes:
+      - workspace:/app/workspace
+  edge:
+    image: caddy:2-alpine
+    environment:
+      PESDUO_PUBLIC_HOST: ${PESDUO_PUBLIC_HOST:?Set the public demo hostname}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+volumes:
+  workspace:
+  certificates:
